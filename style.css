@@ -22,7 +22,12 @@ body {
 
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5,
+.h4,
+.h5,
+.modal-title {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 700;
   color: var(--farbe-text);
@@ -130,6 +135,7 @@ html {
 
 /* ===== Buttons ===== */
 .btn-primary {
+  background-image: none;
   background-color: var(--farbe-primaer);
   border-color: var(--farbe-primaer);
   border-radius: 999px;
@@ -265,9 +271,114 @@ html {
   font-weight: 600;
 }
 
+.btn-option {
+  border: 2px solid var(--farbe-rand);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+  color: var(--farbe-text);
+  background-color: var(--farbe-flaeche);
+}
+
+.btn-option:hover {
+  border-color: var(--farbe-primaer);
+  color: var(--farbe-primaer);
+}
+
+.btn-check:checked + .btn-option {
+  border-color: var(--farbe-primaer);
+  background-color: rgba(47, 111, 94, 0.1);
+  color: var(--farbe-primaer-dunkel);
+}
+
+.btn-check:focus-visible + .btn-option {
+  box-shadow: 0 0 0 0.2rem rgba(47, 111, 94, 0.25);
+}
+
+fieldset legend {
+  font-weight: 500;
+}
+
+/* ===== Bestätigungsseite ===== */
+.bestaetigung-kopf {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.haken {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  color: #fff;
+  background-color: var(--farbe-primaer);
+}
+
+.bestaetigung-tabelle th {
+  width: 40%;
+  font-weight: 600;
+  color: var(--farbe-text-leise);
+}
+
 /* ===== Footer ===== */
 .footer {
   background-color: #23352f;
   color: rgba(255, 255, 255, 0.75);
   margin-top: 2rem;
+}
+
+.footer a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer a:hover {
+  color: #fff;
+}
+
+/* ===== Kleine Bildschirme (Smartphones) ===== */
+@media (max-width: 575.98px) {
+  .navbar-brand .logo {
+    height: 44px;
+  }
+
+  .navbar-brand {
+    font-size: 1.05rem;
+  }
+
+  .hero {
+    padding: 3rem 0;
+  }
+
+  .formular-box,
+  .kontakt-box {
+    padding: 1.25rem;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .bestaetigung-tabelle th {
+    width: auto;
+  }
+}
+
+/* ===== Druckansicht der Bestätigung ===== */
+@media print {
+  .navbar-toggler,
+  .footer,
+  .btn {
+    display: none !important;
+  }
+
+  .navbar {
+    position: static;
+  }
 }
